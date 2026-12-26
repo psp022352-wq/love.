@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สุขสันต์วันครบรอบ</title>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Mali:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a0e24;--bg2:#4a1638;--card:rgba(255,255,255,.08);--pink:#ff7aa2;--gold:#ffd9a0;--text:#fff1f5}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Mali,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg),var(--bg2),var(--bg)) fixed;line-height:1.7;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2{font-family:Charm,cursive;color:var(--gold);line-height:1.4}
+h1{font-size:clamp(2.2rem,9vw,4rem)}
+h2{font-size:2rem;margin-bottom:24px}
+section{max-width:760px;margin:auto;padding:64px 20px;text-align:center}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+button{font-family:inherit;font-size:1rem;border:0;border-radius:40px;padding:12px 26px;background:var(--pink);color:#3a0b22;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--pink);color:var(--text)}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
+#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg);text-align:center;padding:20px;transition:opacity .8s}
+#gate.open{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+.big{font-size:6rem;animation:beat 1.2s infinite;cursor:pointer}
+@keyframes beat{15%{transform:scale(1.15)}30%{transform:scale(1)}}
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.num{font-size:2.4rem;color:var(--pink);font-weight:600;display:block}
+.timeline{text-align:left;border-left:2px solid var(--pink);margin-left:10px}
+.event{position:relative;margin:0 0 22px 22px}
+.event::before{content:"❤";position:absolute;left:-30px;top:14px;color:var(--pink)}
+.event b{color:var(--gold)}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
+.polaroid{background:#fffaf5;color:#4a1638;padding:10px 10px 4px;border-radius:6px;transform:rotate(-2deg);cursor:pointer;transition:.3s;box-shadow:0 8px 20px #0006}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid:hover{transform:scale(1.04)}
+.polaroid img,.polaroid .ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#ffd6e3;font-size:3rem}
+.flip{min-height:130px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .25s;color:var(--text);border-radius:18px}
+.flip.turn{transform:scaleX(0)}
+#letter{white-space:pre-wrap;text-align:left;background:#fffaf5;color:#4a1638;border-radius:10px;padding:28px 22px;min-height:200px}
+.coupon{border:2px dashed var(--gold)}
+.coupon.used{opacity:.45;text-decoration:line-through}
+#game{position:relative;height:320px;overflow:hidden;margin:16px 0;touch-action:manipulation}
+.target{position:absolute;font-size:2.4rem;background:none;padding:4px}
+#askBox{min-height:220px}
+#no{transition:.25s;position:relative}
+#btns{display:flex;gap:16px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:15;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.fab{position:fixed;right:14px;z-index:30;padding:10px 16px;box-shadow:0 4px 14px #0007}
+#musicBtn{bottom:14px}
+#editBtn{bottom:66px}
+#lightbox{position:fixed;inset:0;background:#000e;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+#lightbox img{max-width:100%;max-height:100%}
+#editor{position:fixed;inset:0;z-index:50;background:#1d0919;overflow:auto;padding:24px 18px;display:none}
+#editor form{max-width:560px;margin:auto}
+#editor label{display:block;margin-top:16px;color:var(--gold)}
+#editor small{display:block;opacity:.75}
+#editor input,#editor textarea{width:100%;font-family:inherit;font-size:1rem;padding:10px;border-radius:10px;border:1px solid #ffffff44;background:#ffffff12;color:#fff}
+@media (prefers-reduced-motion:reduce){.fall{display:none}.big{animation:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="big" id="open" role="button" tabindex="0" aria-label="เปิดของขวัญ">💌</div>
+  <h2 id="gateText"></h2>
+  <p>แตะซองจดหมายเพื่อเปิด</p>
+</div>
+
+<header><section>
+  <p>สุขสันต์วันครบรอบ</p>
+  <h1 id="names"></h1>
+  <p id="tagline"></p>
+  <p style="margin-top:30px">เลื่อนลงไปดูเรื่องของเรา ⬇</p>
+</section></header>
+
+<section class="reveal">
+  <h2>เรารักกันมาแล้ว</h2>
+  <div class="grid" id="ymd"></div>
+  <p id="clock" style="margin-top:18px"></p>
+  <p id="next" style="color:var(--gold)"></p>
+</section>
+
+<section class="reveal"><h2>เรื่องราวของเรา</h2><div class="timeline" id="timeline"></div></section>
+<section class="reveal"><h2>ความทรงจำ</h2><div class="photos" id="photos"></div></section>
+<section class="reveal"><h2>เหตุผลที่รักเธอ</h2><p>แตะการ์ดเพื่อเปิด</p><br><div class="grid" id="reasons"></div></section>
+<section class="reveal" id="letterSec"><h2>จดหมายถึงเธอ</h2><div id="letter"></div></section>
+
+<section class="reveal">
+  <h2>เกมเก็บหัวใจ</h2>
+  <p>เก็บให้ครบ 10 ดวง เพื่อปลดล็อกคูปองพิเศษ</p>
+  <div id="game" class="card"><button id="start" style="margin-top:130px">เริ่มเกม</button></div>
+  <p id="score"></p>
+</section>
+
+<section class="reveal" id="couponSec" hidden>
+  <h2>คูปองของคนพิเศษ</h2>
+  <p>แตะเมื่อต้องการใช้ แล้วแคปหน้าจอส่งมาได้เลย</p><br>
+  <div class="grid" id="coupons"></div>
+</section>
+
+<section class="reveal">
+  <div id="askBox" class="card">
+    <h2 id="question"></h2>
+    <div id="btns"><button id="yes">ตกลง 💖</button><button id="no" class="ghost">ขอคิดดูก่อน</button></div>
+  </div>
+</section>
+
+<button class="fab" id="musicBtn">🎵 เปิดเพลง</button>
+<button class="fab ghost" id="editBtn" style="background:#4a1638">✏️ แก้ไขเว็บ</button>
+<div id="lightbox"><img alt="รูปความทรงจำ"></div>
+
+<div id="editor"><form id="form">
+  <h2>ปรับแต่งเว็บของเรา</h2>
+  <label>ชื่อเรา<input name="me"></label>
+  <label>ชื่อแฟน<input name="you"></label>
+  <label>วันที่เริ่มคบกัน<input type="date" name="start" required></label>
+  <label>ข้อความใต้ชื่อ<input name="tagline"></label>
+  <label>เรื่องราว<small>บรรทัดละเหตุการณ์ รูปแบบ: เมื่อไหร่ | หัวข้อ | รายละเอียด</small><textarea name="timeline" rows="5"></textarea></label>
+  <label>เหตุผลที่รัก<small>บรรทัดละข้อ</small><textarea name="reasons" rows="6"></textarea></label>
+  <label>จดหมาย<textarea name="letter" rows="9"></textarea></label>
+  <label>คูปอง<small>บรรทัดละใบ</small><textarea name="coupons" rows="5"></textarea></label>
+  <label>คำถามปิดท้าย<input name="question"></label>
+  <label>คำตอบหลังกดตกลง<input name="answer"></label>
+  <label>รูปภาพ<small>เลือกได้หลายรูป (สูงสุด 12) รูปชุดใหม่จะแทนชุดเดิม</small><input type="file" id="photoInput" accept="image/*" multiple></label>
+  <label>คำบรรยายรูป<small>บรรทัดละรูป ตามลำดับ</small><textarea name="captions" rows="4"></textarea></label>
+  <label>เพลงของเรา (ไม่บังคับ)<small>ไฟล์ MP3 ไม่เกิน 8 MB ถ้าไม่ใส่จะใช้ทำนองในเว็บ</small><input type="file" id="songInput" accept="audio/*"></label>
+  <p id="status" role="status" style="margin:16px 0"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button type="submit">ดูตัวอย่าง</button>
+    <button type="button" id="export">ดาวน์โหลดเว็บสำหรับส่งให้แฟน</button>
+    <button type="button" class="ghost" id="close">ปิด</button>
+  </div>
+</form></div>
+
+<script id="data" type="application/json">
+{
+"locked": false,
+"me": "เรา",
+"you": "ที่รัก",
+"start": "2025-12-26",
+"tagline": "ขอบคุณที่อยู่ข้างกันในทุกๆ วัน",
+"timeline": "วันแรก | เราได้เจอกัน | ไม่คิดเลยว่าคนคนนี้จะกลายเป็นคนสำคัญ\nเดตแรก | เขินมาก | คุยกันจนลืมเวลา\nวันที่ตกลงคบ | เริ่มต้นคำว่าเรา | วันที่ยิ้มได้ทั้งวัน\nวันนี้ | ครบรอบของเรา | และยังอยากมีปีต่อๆ ไปด้วยกัน",
+"reasons": "รอยยิ้มของเธอทำให้วันแย่ๆ ดีขึ้น\nเธอรับฟังเสมอ\nเธอใส่ใจเรื่องเล็กๆ\nอยู่กับเธอแล้วเป็นตัวเองได้\nเสียงหัวเราะของเธอน่ารักที่สุด\nเพราะเป็นเธอ",
+"letter": "ถึงคนที่รัก\n\nขอบคุณที่เข้ามาในชีวิต ขอบคุณที่อดทน ที่เข้าใจ และที่จับมือกันไว้ทั้งวันที่ง่ายและวันที่ยาก\n\nอาจไม่ได้พูดบ่อย แต่อยากให้รู้ว่าการมีเธออยู่เป็นเรื่องที่ดีที่สุดเรื่องหนึ่งเลย\n\nปีต่อไปก็ฝากตัวด้วยนะ\n\nรักที่สุด",
+"coupons": "กอดแน่นๆ 1 ครั้ง (ใช้ได้ไม่จำกัด)\nเลี้ยงข้าวมื้อโปรด 1 มื้อ\nดูหนังเรื่องที่เธอเลือก\nนวดไหล่ 15 นาที\nหายงอนทันที 1 ครั้ง",
+"question": "อยู่ด้วยกันต่อไปอีกนานๆ นะ?",
+"answer": "เย้! รักที่สุดเลย 💕",
+"captions": "วันที่เราเจอกัน\nทริปแรกของเรา\nรอยยิ้มที่ชอบ",
+"photos": [],
+"song": ""
+}
+</script>
+
+<script>
+// เก็บซอร์สต้นฉบับไว้ใช้ตอนดาวน์โหลด (ต้องอยู่ก่อนแก้ไข DOM)
+const SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+let D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const lines = s => String(s).split('\n').map(x => x.trim()).filter(Boolean);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function render(){
+  $('gateText').textContent = 'มีของขวัญถึง ' + D.you;
+  $('names').textContent = D.me + ' ❤ ' + D.you;
+  $('tagline').textContent = D.tagline;
+  $('question').textContent = D.question;
+
+  $('timeline').replaceChildren(...lines(D.timeline).map(l => {
+    const [when, title, ...rest] = l.split('|').map(s => s.trim());
+    const c = el('div','event card');
+    c.append(el('small','',when), el('br'), el('b','',title || ''), el('div','',rest.join(' | ')));
+    return c;
+  }));
+
+  const caps = lines(D.captions);
+  const count = D.photos.length || Math.max(caps.length, 3);
+  $('photos').replaceChildren(...Array.from({length:count}, (_, i) => {
+    const f = el('figure','polaroid'), src = D.photos[i];
+    if (src) {
+      const img = el('img'); img.src = src; img.alt = caps[i] || 'รูปของเรา'; f.append(img);
+      f.onclick = () => { $('lightbox').firstElementChild.src = src; $('lightbox').style.display = 'flex'; };
+    } else f.append(el('div','ph','📷'));
+    f.append(el('figcaption','',caps[i] || ''));
+    return f;
+  }));
+
+  $('reasons').replaceChildren(...lines(D.reasons).map((r, i) => {
+    const b = el('button','flip card','💗 ข้อที่ ' + (i+1));
+    let open = false;
+    b.onclick = () => { b.classList.add('turn'); setTimeout(() => { open = !open; b.textContent = open ? r : '💗 ข้อที่ ' + (i+1); b.classList.remove('turn'); }, 250); };
+    return b;
+  }));
+
+  $('coupons').replaceChildren(...lines(D.coupons).map(c => {
+    const b = el('button','coupon card','🎟️ ' + c);
+    b.style.color = 'var(--text)';
+    b.onclick = () => b.classList.toggle('used');
+    return b;
+  }));
+  tick();
+}
+
+// ---------- ตัวนับเวลา ----------
+function addMonths(d, n){
+  const r = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  r.setDate(Math.min(d.getDate(), new Date(r.getFullYear(), r.getMonth()+1, 0).getDate()));
+  return r;
+}
+function tick(){
+  const [y,m,day] = D.start.split('-').map(Number);
+  const s = new Date(y, m-1, day), now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!(s <= today)) { $('ymd').replaceChildren(); $('clock').textContent = 'อีกไม่นานเรื่องของเราจะเริ่มขึ้น'; $('next').textContent = ''; return; }
+  let months = (today.getFullYear()-y)*12 + today.getMonth() - (m-1);
+  if (addMonths(s, months) > today) months--;
+  const days = Math.round((today - addMonths(s, months)) / 864e5);
+  $('ymd').replaceChildren(...[[Math.floor(months/12),'ปี'],[months%12,'เดือน'],[days,'วัน']].map(([n,u]) => {
+    const c = el('div','card'); c.append(el('span','num',n), u); return c;
+  }));
+  const total = Math.round((today - s) / 864e5);
+  $('clock').textContent = `รวม ${total.toLocaleString()} วัน กับอีก ${now.getHours()} ชั่วโมง ${now.getMinutes()} นาที ${now.getSeconds()} วินาที`;
+  let k = Math.max(1, Math.floor(months/12));
+  while (addMonths(s, k*12) < today) k++;
+  const left = Math.round((addMonths(s, k*12) - today) / 864e5);
+  $('next').textContent = left === 0 ? `🎉 วันนี้ครบรอบ ${k} ปีของเรา!` : `อีก ${left} วัน จะครบรอบ ${k} ปี`;
+}
+setInterval(tick, 1000);
+
+// ---------- หัวใจร่วง ----------
+function heart(){
+  const h = el('span','fall', ['❤','💕','🌸','✨'][Math.random()*4|0]);
+  h.style.left = Math.random()*96 + 'vw';
+  h.style.fontSize = 12 + Math.random()*18 + 'px';
+  h.style.color = '#ff7aa2';
+  h.style.animationDuration = 4 + Math.random()*4 + 's';
+  document.body.append(h);
+  setTimeout(() => h.remove(), 8000);
+}
+const burst = () => { for (let i=0;i<60;i++) setTimeout(heart, i*40); };
+
+// ---------- เพลง ----------
+let audio, ctx, timer, playing = false, step = 0;
+const chords = [[262,330,392,523],[196,247,294,392],[220,262,330,440],[175,220,262,349]];
+function note(){
+  const f = chords[(step>>3)%4][[0,1,2,3,2,1,2,1][step%8]];
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.09,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+1.2);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+1.25); step++;
+}
+function setMusic(on){
+  playing = on;
+  clearInterval(timer);
+  if (audio) audio.pause();
+  if (on) {
+    if (D.song) {
+      if (!audio || audio.src !== D.song) { audio = new Audio(D.song); audio.loop = true; }
+      audio.play().catch(() => setMusic(false));
+    } else {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      ctx.resume(); timer = setInterval(note, 340);
+    }
+  }
+  $('musicBtn').textContent = on ? '⏸ ปิดเพลง' : '🎵 เปิดเพลง';
+}
+$('musicBtn').onclick = () => setMusic(!playing);
+
+// ---------- เปิดซอง ----------
+function openGate(){ $('gate').classList.add('open'); document.body.classList.remove('locked'); setMusic(true); burst(); }
+$('open').onclick = openGate;
+$('open').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGate(); } };
+setInterval(() => { if (!document.hidden) heart(); }, 900);
+
+// ---------- เลื่อนแล้วค่อยๆ แสดง + พิมพ์จดหมาย ----------
+let typer;
+function typeLetter(){
+  clearInterval(typer);
+  const chars = Array.from(D.letter); let i = 0;
+  typer = setInterval(() => { $('letter').textContent = chars.slice(0, ++i).join(''); if (i >= chars.length) clearInterval(typer); }, 35);
+}
+let letterSeen = false;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('show'); io.unobserve(e.target);
+  if (e.target.id === 'letterSec') { letterSeen = true; typeLetter(); }
+}), {threshold:.1});
+document.querySelectorAll('.reveal').forEach(s => io.observe(s));
+
+// ---------- เกม ----------
+$('start').onclick = () => {
+  let n = 0; const g = $('game');
+  const spawn = () => {
+    const b = el('button','target','💖');
+    b.style.left = Math.random()*80 + '%'; b.style.top = Math.random()*75 + '%';
+    b.onclick = () => {
+      $('score').textContent = `เก็บได้ ${++n}/10`;
+      if (n < 10) return spawn();
+      g.replaceChildren(el('h2','','ปลดล็อกแล้ว! 🎁'));
+      $('couponSec').hidden = false; burst();
+      setTimeout(() => $('couponSec').scrollIntoView(), 900);
+    };
+    g.replaceChildren(b);
+  };
+  $('score').textContent = 'เก็บได้ 0/10'; spawn();
+};
+
+// ---------- คำถามปิดท้าย ----------
+let dodge = 0;
+function runAway(){
+  if (dodge >= 5) return;
+  dodge++;
+  $('no').style.transform = `translate(${Math.random()*120-60}px,${Math.random()*90-30}px)`;
+  $('yes').style.transform = `scale(${1 + dodge*.1})`;
+}
+$('no').onpointerenter = runAway;
+$('no').onclick = () => { if (dodge < 5) runAway(); else $('no').textContent = 'ล้อเล่น ตกลงอยู่แล้ว'; if ($('no').textContent.startsWith('ล้อเล่น') && dodge++ > 5) $('yes').click(); };
+$('yes').onclick = () => { $('question').textContent = D.answer; $('btns').remove(); burst(); };
+$('lightbox').onclick = () => $('lightbox').style.display = 'none';
+
+// ---------- โหมดแก้ไข ----------
+const form = $('form');
+const fields = ['me','you','start','tagline','timeline','reasons','letter','coupons','question','answer','captions'];
+if (D.locked) $('editBtn').remove();
+else $('editBtn').onclick = () => {
+  fields.forEach(k => form.elements[k].value = D[k]);
+  $('editor').style.display = 'block';
+};
+function apply(){
+  if (!form.reportValidity()) return false;
+  fields.forEach(k => D[k] = form.elements[k].value);
+  render();
+  if (letterSeen) typeLetter();
+  return true;
+}
+form.onsubmit = e => { e.preventDefault(); if (apply()) { $('editor').style.display = 'none'; $('gate').classList.add('open'); document.body.classList.remove('locked'); } };
+$('close').onclick = () => $('editor').style.display = 'none';
+
+const readFile = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
+async function shrink(file){
+  const img = new Image(); img.src = await readFile(file); await img.decode();
+  const k = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = img.width*k; c.height = img.height*k;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .82);
+}
+let busy = 0;
+async function loading(job, done){
+  busy++; $('export').disabled = true; $('status').textContent = 'กำลังโหลดไฟล์...';
+  try { await job(); $('status').textContent = done; }
+  catch { $('status').textContent = 'เปิดไฟล์นี้ไม่ได้ ลองใช้ไฟล์ JPG, PNG หรือ MP3'; }
+  if (!--busy) $('export').disabled = false;
+}
+$('photoInput').onchange = e => loading(async () => {
+  const out = [];
+  for (const f of [...e.target.files].slice(0,12)) out.push(await shrink(f));
+  D.photos = out; render();
+}, 'ใส่รูปเรียบร้อย');
+$('songInput').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 8*1024*1024) { $('status').textContent = 'ไฟล์เพลงใหญ่เกิน 8 MB'; return; }
+  loading(async () => { setMusic(false); D.song = await readFile(f); }, 'ใส่เพลงเรียบร้อย');
+};
+
+$('export').onclick = () => {
+  if (!apply()) return;
+  const json = JSON.stringify({...D, locked:true}).replace(/</g, '\\u003c');
+  const html = SOURCE.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/, (_, a, b) => a + json + b);
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([html], {type:'text/html'})); a.download = 'index.html'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('status').textContent = 'ดาวน์โหลดแล้ว (index.html) เก็บไฟล์ anniversary.html ไว้ด้วย เผื่อกลับมาแก้';
+};
+
+render();
+</script>
+</body>
+</html>
